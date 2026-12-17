@@ -8,8 +8,8 @@ Helps a campus cricket captain pick **when and where** to practise during winter
 | Part | Owner | State |
 |---|---|---|
 | Station data fetcher (CPCB → DynamoDB + S3, every 15 min) | Dev | ✅ working locally, ready to deploy |
-| Forecast fetcher (Open-Meteo) | Dev | ⏳ next |
-| Trust-weighted estimator + API | Dev | ⏳ |
+| Forecast fetcher (Open-Meteo air quality + weather, hourly) | Dev | ✅ working locally, ready to deploy |
+| Trust-weighted estimator + API | Dev | ⏳ next |
 | Hide-a-station backtest | Dev | ⏳ |
 | Website: map, timeline, "Why?" panel | Friend | ⏳ (build against `data/mock_windows.json`) |
 
@@ -17,11 +17,13 @@ Helps a campus cricket captain pick **when and where** to practise during winter
 ```
 EventBridge (rate 15 min) ─▶ Lambda fetch_stations ─▶ DynamoDB Readings / Stations
                                      └──────────────▶ S3 raw/cpcb/YYYY/MM/DD/HHMM.json
+EventBridge (rate 1 h)    ─▶ Lambda fetch_forecast ─▶ DynamoDB Forecasts (past 24 h + next 48 h per ground/station)
+                                     └──────────────▶ S3 raw/openmeteo/YYYY/MM/DD/HH.json
 ```
 
 ## Repo layout
 ```
-backend/   template.yaml (AWS SAM) · src/fetch_stations · tests · scripts/run_local.py
+backend/   template.yaml (AWS SAM) · src/fetch_stations · src/fetch_forecast (+ grounds.json) · tests · scripts/
 frontend/  React website (friend)
 data/      mock_windows.json (API contract sample) · local/ (git-ignored)
 docs/      ROADMAP.md
@@ -31,6 +33,7 @@ docs/      ROADMAP.md
 ```bash
 python -m unittest discover -s backend/tests -v
 python backend/scripts/run_local.py --city Delhi
+python backend/scripts/run_forecast_local.py      # also prints model-vs-real gap
 ```
 Without `DATAGOV_API_KEY` set, the script uses the public data.gov.in sample key (10 rows per call), which is fine for one city.
 
@@ -51,12 +54,16 @@ sam deploy --guided                # first time; later just: sam build && sam de
 Check it works:
 ```bash
 sam remote invoke FetchStationsFunction --stack-name clear-air-window
+sam remote invoke FetchForecastFunction --stack-name clear-air-window
 ```
 After that, it runs on its own every 15 minutes.
 
 ## Data sources
 - **CPCB real-time AQI** via [data.gov.in](https://data.gov.in) ("Real time Air Quality Index from various locations"). Values are CPCB AQI sub-indices; a station's AQI is its highest sub-index (valid when ≥ 3 pollutants incl. PM2.5 or PM10).
-- Open-Meteo Air Quality + Weather API (forecast, planned)
+- [Open-Meteo](https://open-meteo.com) Air Quality API (CAMS model: PM2.5, PM10, NO2, O3) + Weather API (wind, humidity, boundary-layer height), CC BY 4.0. PM concentrations are converted to Indian NAQI sub-indices.
+
+### Early finding (17 Dec 2026, Delhi, 59 stations)
+The model reads about **1.5× too low** (median real/model AQI ratio) and puts most Delhi stations in the same few grid cells. So live stations must supply the detail across the city and correct the model's level, which is the job of our estimator.
 
 ## AI tools used
 - Claude Code (Anthropic): helped with code, tests and planning. Listed here as the rules require.

@@ -10,6 +10,13 @@ Parameters:
   FetchSchedule:
     Type: String
     Default: rate(15 minutes)
+  ForecastSchedule:
+    Type: String
+    Default: rate(1 hour)
+  ForecastCities:
+    Type: String
+    Default: Delhi
+    Description: Comma-separated CPCB city names whose stations get forecasts (add your college city)
 
 Globals:
   Function:
@@ -86,7 +93,57 @@ Resources:
       LogGroupName: !Sub "/aws/lambda/${FetchStationsFunction}"
       RetentionInDays: 14
 
+  ForecastsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - { AttributeName: locationId, AttributeType: S }
+        - { AttributeName: issuedAt, AttributeType: S }
+      KeySchema:
+        - { AttributeName: locationId, KeyType: HASH }
+        - { AttributeName: issuedAt, KeyType: RANGE }
+      TimeToLiveSpecification:
+        AttributeName: expiresAt
+        Enabled: true
+
+  FetchForecastFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Description: Hourly Open-Meteo air-quality + weather forecast for grounds and stations
+      CodeUri: src/fetch_forecast/
+      Handler: app.handler
+      Environment:
+        Variables:
+          CITIES: !Ref ForecastCities
+          RAW_BUCKET: !Ref RawDataBucket
+          STATIONS_TABLE: !Ref StationsTable
+          FORECASTS_TABLE: !Ref ForecastsTable
+      Policies:
+        - S3WritePolicy:
+            BucketName: !Ref RawDataBucket
+        - DynamoDBReadPolicy:
+            TableName: !Ref StationsTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref ForecastsTable
+      Events:
+        Hourly:
+          Type: Schedule
+          Properties:
+            Schedule: !Ref ForecastSchedule
+            Description: Pull Open-Meteo forecasts
+
+  FetchForecastLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${FetchForecastFunction}"
+      RetentionInDays: 14
+
 Outputs:
+  FetchForecastFunctionName:
+    Value: !Ref FetchForecastFunction
+  ForecastsTableName:
+    Value: !Ref ForecastsTable
   FetchStationsFunctionName:
     Value: !Ref FetchStationsFunction
   ReadingsTableName:
