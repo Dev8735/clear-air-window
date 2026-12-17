@@ -1,0 +1,10 @@
+[
+ {"country": "India", "state": "Delhi", "city": "Delhi", "station": "Vivek Vihar, Delhi - DPCC", "last_update": "17-12-2026 18:00:00", "latitude": "28.672342", "longitude": "77.31526", "pollutant_id": "PM2.5", "min_value": "306", "max_value": "500", "avg_value": "392"},
+ {"country": "India", "state": "Delhi", "city": "Delhi", "station": "Vivek Vihar, Delhi - DPCC", "last_update": "17-12-2026 18:00:00", "latitude": "28.672342", "longitude": "77.31526", "pollutant_id": "PM10", "min_value": "180", "max_value": "390", "avg_value": "260"},
+ {"country": "India", "state": "Delhi", "city": "Delhi", "station": "Vivek Vihar, Delhi - DPCC", "last_update": "17-12-2026 18:00:00", "latitude": "28.672342", "longitude": "77.31526", "pollutant_id": "CO", "min_value": "56", "max_value": "120", "avg_value": "84"},
+ {"country": "India", "state": "Delhi", "city": "Delhi", "station": "Vasundhara Enclave, Delhi - DPCC", "last_update": "17-12-2026 18:00:00", "latitude": "28.60909", "longitude": "77.3132", "pollutant_id": "PM2.5", "min_value": "NA", "max_value": "NA", "avg_value": "NA"},
+ {"country": "India", "state": "Delhi", "city": "Delhi", "station": "Vasundhara Enclave, Delhi - DPCC", "last_update": "17-12-2026 18:00:00", "latitude": "28.60909", "longitude": "77.3132", "pollutant_id": "OZONE", "min_value": "10", "max_value": "40", "avg_value": "22"},
+ {"country": "India", "state": "Delhi", "city": "Delhi", "station": "IMD Lodhi Road, Delhi - IITM", "last_update": "17-12-2026 14:00:00", "latitude": "28.591825", "longitude": "77.227307", "pollutant_id": "CO", "min_value": "30", "max_value": "70", "avg_value": "43"},
+ {"country": "India", "state": "Delhi", "city": "Delhi", "station": "IMD Lodhi Road, Delhi - IITM", "last_update": "17-12-2026 14:00:00", "latitude": "28.591825", "longitude": "77.227307", "pollutant_id": "PM10", "min_value": "120", "max_value": "300", "avg_value": "210"},
+ {"country": "India", "state": "Delhi", "city": "Delhi", "station": "", "last_update": "17-12-2026 18:00:00", "latitude": "28.6", "longitude": "77.2", "pollutant_id": "PM10", "min_value": "1", "max_value": "2", "avg_value": "1"}
+]

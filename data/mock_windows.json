@@ -1,0 +1,28 @@
+{
+  "ground": {"id": "g1", "name": "Main Ground", "lat": 28.6139, "lon": 77.2090},
+  "generatedAt": "2026-12-17T18:30:00+05:30",
+  "now": {"aqi": 212, "range": [190, 236], "confidence": "high", "label": "skip"},
+  "slots": [
+    {"start": "2026-12-17T19:00:00+05:30", "aqi": 260, "range": [225, 295], "confidence": "medium", "label": "skip"},
+    {"start": "2026-12-17T21:00:00+05:30", "aqi": 310, "range": [260, 360], "confidence": "medium", "label": "skip"},
+    {"start": "2026-12-18T05:00:00+05:30", "aqi": 285, "range": [230, 340], "confidence": "low", "label": "skip"},
+    {"start": "2026-12-18T07:00:00+05:30", "aqi": 182, "range": [160, 205], "confidence": "medium", "label": "light"},
+    {"start": "2026-12-18T09:00:00+05:30", "aqi": 138, "range": [118, 160], "confidence": "high", "label": "light"},
+    {"start": "2026-12-18T11:00:00+05:30", "aqi": 96, "range": [80, 115], "confidence": "high", "label": "go"},
+    {"start": "2026-12-18T13:00:00+05:30", "aqi": 92, "range": [75, 110], "confidence": "medium", "label": "go"},
+    {"start": "2026-12-18T15:00:00+05:30", "aqi": 120, "range": [98, 145], "confidence": "medium", "label": "light"},
+    {"start": "2026-12-18T17:00:00+05:30", "aqi": 205, "range": [175, 240], "confidence": "low", "label": "skip"}
+  ],
+  "best": {"start": "2026-12-18T11:00:00+05:30", "end": "2026-12-18T15:00:00+05:30", "aqi": 94, "label": "go"},
+  "stationsUsed": [
+    {"id": "ito-delhi-cpcb", "name": "ITO, Delhi - CPCB", "lat": 28.628624, "lon": 77.24106, "distanceKm": 3.5, "ageMin": 12, "weight": 0.48, "aqi": 205},
+    {"id": "mandir-marg-delhi-dpcc", "name": "Mandir Marg, Delhi - DPCC", "lat": 28.636429, "lon": 77.201067, "distanceKm": 2.6, "ageMin": 75, "weight": 0.32, "aqi": 220},
+    {"id": "imd-lodhi-road-delhi-iitm", "name": "IMD Lodhi Road, Delhi - IITM", "lat": 28.595528, "lon": 77.225749, "distanceKm": 2.6, "ageMin": 240, "weight": 0.07, "aqi": 260}
+  ],
+  "reasons": [
+    "Wind picks up after 10 am and clears the smog by late morning",
+    "Lodhi Road's reading is 4 hours old, so it counts very little",
+    "Smog builds again after sunset as the air cools and stops moving"
+  ],
+  "_note": "MOCK DATA for building the UI. The real API returns this same shape."
+}

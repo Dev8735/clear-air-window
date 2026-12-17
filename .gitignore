@@ -1,0 +1,29 @@
+# secrets: never commit keys
+.env
+.env.*
+*.pem
+.aws/
+
+# local data and build output
+data/local/
+backend/.aws-sam/
+samconfig.toml
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# node / frontend
+node_modules/
+dist/
+.amplify/
+amplify_outputs.json
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,97 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: Clear Air Window - backend (station data pipeline)
+
+Parameters:
+  ApiKeyParamName:
+    Type: String
+    Default: clearair/datagov-api-key
+    Description: SSM SecureString parameter (no leading slash) holding the data.gov.in API key
+  FetchSchedule:
+    Type: String
+    Default: rate(15 minutes)
+
+Globals:
+  Function:
+    Runtime: python3.13
+    Architectures: [arm64]
+    MemorySize: 512
+    Timeout: 120
+    Tracing: Active
+
+Resources:
+  RawDataBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+
+  StationsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - { AttributeName: stationId, AttributeType: S }
+      KeySchema:
+        - { AttributeName: stationId, KeyType: HASH }
+
+  ReadingsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - { AttributeName: stationId, AttributeType: S }
+        - { AttributeName: reportedAt, AttributeType: S }
+      KeySchema:
+        - { AttributeName: stationId, KeyType: HASH }
+        - { AttributeName: reportedAt, KeyType: RANGE }
+      TimeToLiveSpecification:
+        AttributeName: expiresAt
+        Enabled: true
+
+  FetchStationsFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Description: Fetch all CPCB station readings into DynamoDB + S3
+      CodeUri: src/fetch_stations/
+      Handler: app.handler
+      Environment:
+        Variables:
+          API_KEY_PARAM: !Sub "/${ApiKeyParamName}"
+          RAW_BUCKET: !Ref RawDataBucket
+          READINGS_TABLE: !Ref ReadingsTable
+          STATIONS_TABLE: !Ref StationsTable
+      Policies:
+        - SSMParameterReadPolicy:
+            ParameterName: !Ref ApiKeyParamName
+        - S3WritePolicy:
+            BucketName: !Ref RawDataBucket
+        - DynamoDBCrudPolicy:
+            TableName: !Ref ReadingsTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref StationsTable
+      Events:
+        Every15Minutes:
+          Type: Schedule
+          Properties:
+            Schedule: !Ref FetchSchedule
+            Description: Pull fresh CPCB readings
+
+  FetchStationsLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${FetchStationsFunction}"
+      RetentionInDays: 14
+
+Outputs:
+  FetchStationsFunctionName:
+    Value: !Ref FetchStationsFunction
+  ReadingsTableName:
+    Value: !Ref ReadingsTable
+  StationsTableName:
+    Value: !Ref StationsTable
+  RawDataBucketName:
+    Value: !Ref RawDataBucket

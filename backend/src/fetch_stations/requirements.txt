@@ -1,0 +1,2 @@
+# No extra packages: the fetcher uses only the Python standard library.
+# boto3 is already included in the AWS Lambda Python runtime.
