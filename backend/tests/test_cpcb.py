@@ -7,8 +7,8 @@ from pathlib import Path
 from unittest import mock
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent / "src" / "fetch_stations"))
-import cpcb  # noqa: E402
+sys.path.insert(0, str(HERE.parent / "src"))
+from fetch_stations import cpcb  # noqa: E402
 
 ROWS = json.loads((HERE / "fixtures" / "cpcb_sample.json").read_text(encoding="utf-8"))
 FETCHED = datetime(2026, 12, 17, 13, 0, tzinfo=timezone.utc)  # 18:30 IST

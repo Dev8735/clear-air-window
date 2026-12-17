@@ -5,8 +5,8 @@ from pathlib import Path
 from unittest import mock
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent / "src" / "fetch_forecast"))
-import openmeteo  # noqa: E402
+sys.path.insert(0, str(HERE.parent / "src"))
+from fetch_forecast import openmeteo  # noqa: E402
 
 
 def fake_response(n_hours=3, pm25=82.9):

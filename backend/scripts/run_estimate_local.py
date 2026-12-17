@@ -16,8 +16,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "backend" / "src" / "recommend"))
-import estimator as E  # noqa: E402
+sys.path.insert(0, str(ROOT / "backend" / "src"))
+from recommend import estimator as E  # noqa: E402
 
 LOCAL = ROOT / "data" / "local"
 
@@ -71,7 +71,7 @@ def main() -> None:
 
     readings = newest("readings-*.json")
     forecasts = newest("forecast-*.json")
-    grounds = json.loads((ROOT / "backend/src/fetch_forecast/grounds.json").read_text(encoding="utf-8"))
+    grounds = json.loads((ROOT / "backend/src/config/grounds.json").read_text(encoding="utf-8"))
     station_fc = {f["locationId"].split("#", 1)[1]: f["hours"]
                   for f in forecasts if f["kind"] == "station"}
     ground_fc = {f["locationId"].split("#", 1)[1]: f["hours"]

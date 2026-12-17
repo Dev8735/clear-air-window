@@ -162,7 +162,8 @@ def bias_ratio(used: list[dict], station_forecasts: dict[str, list[dict]],
     pairs = []
     lim = math.log(p.bias_clamp)
     for s in used:
-        hour = _hour_at(station_forecasts.get(s["id"], []), s["reportedAt"])
+        reported_hour = _ts(s["reportedAt"]).replace(minute=0, second=0, microsecond=0)
+        hour = _hour_at(station_forecasts.get(s["id"], []), reported_hour)
         model = hour and (hour.get("aqiModel24h") or hour.get("aqiModel"))
         if model and model > 0 and s["aqi"] > 0:
             pairs.append((s["weight"], max(-lim, min(lim, math.log(s["aqi"] / model)))))

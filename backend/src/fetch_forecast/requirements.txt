@@ -1,1 +1,0 @@
-# No extra packages: standard library + boto3 (already in the Lambda runtime).

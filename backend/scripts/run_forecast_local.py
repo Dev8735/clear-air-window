@@ -15,14 +15,14 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "backend" / "src" / "fetch_forecast"))
-import openmeteo  # noqa: E402
+sys.path.insert(0, str(ROOT / "backend" / "src"))
+from fetch_forecast import openmeteo  # noqa: E402
 
 LOCAL = ROOT / "data" / "local"
 
 
 def main() -> None:
-    grounds = json.loads((ROOT / "backend/src/fetch_forecast/grounds.json").read_text(encoding="utf-8"))
+    grounds = json.loads((ROOT / "backend/src/config/grounds.json").read_text(encoding="utf-8"))
     locations = [{"locationId": f"ground#{g['id']}", "kind": "ground", "name": g["name"],
                   "lat": g["lat"], "lon": g["lon"]} for g in grounds]
 

@@ -1,0 +1,2 @@
+# All Lambdas share this folder. No extra packages: standard library + boto3
+# (already in the AWS Lambda Python runtime).

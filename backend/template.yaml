@@ -1,6 +1,6 @@
 AWSTemplateFormatVersion: "2010-09-09"
 Transform: AWS::Serverless-2016-10-31
-Description: Clear Air Window - backend (station data pipeline)
+Description: Clear Air Window - backend (data pipeline + recommend API)
 
 Parameters:
   ApiKeyParamName:
@@ -63,8 +63,8 @@ Resources:
     Type: AWS::Serverless::Function
     Properties:
       Description: Fetch all CPCB station readings into DynamoDB + S3
-      CodeUri: src/fetch_stations/
-      Handler: app.handler
+      CodeUri: src/
+      Handler: fetch_stations.app.handler
       Environment:
         Variables:
           API_KEY_PARAM: !Sub "/${ApiKeyParamName}"
@@ -111,8 +111,8 @@ Resources:
     Type: AWS::Serverless::Function
     Properties:
       Description: Hourly Open-Meteo air-quality + weather forecast for grounds and stations
-      CodeUri: src/fetch_forecast/
-      Handler: app.handler
+      CodeUri: src/
+      Handler: fetch_forecast.app.handler
       Environment:
         Variables:
           CITIES: !Ref ForecastCities
@@ -139,7 +139,53 @@ Resources:
       LogGroupName: !Sub "/aws/lambda/${FetchForecastFunction}"
       RetentionInDays: 14
 
+  ClearAirApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      CorsConfiguration:
+        AllowOrigins: ["*"]
+        AllowMethods: [GET, OPTIONS]
+        AllowHeaders: ["*"]
+        MaxAge: 3600
+
+  RecommendFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Description: Recommend API - trust-weighted AQI, 24-h windows, station map data
+      CodeUri: src/
+      Handler: recommend.app.handler
+      MemorySize: 1024
+      Timeout: 15
+      Environment:
+        Variables:
+          STATIONS_TABLE: !Ref StationsTable
+          FORECASTS_TABLE: !Ref ForecastsTable
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref StationsTable
+        - DynamoDBReadPolicy:
+            TableName: !Ref ForecastsTable
+      Events:
+        ListGrounds:
+          Type: HttpApi
+          Properties: { ApiId: !Ref ClearAirApi, Method: GET, Path: /grounds }
+        GroundWindows:
+          Type: HttpApi
+          Properties: { ApiId: !Ref ClearAirApi, Method: GET, Path: "/grounds/{groundId}/windows" }
+        ListStations:
+          Type: HttpApi
+          Properties: { ApiId: !Ref ClearAirApi, Method: GET, Path: /stations }
+
+  RecommendLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${RecommendFunction}"
+      RetentionInDays: 14
+
 Outputs:
+  ApiUrl:
+    Description: Base URL for the website (put it in the frontend's .env as VITE_API_URL)
+    Value: !Sub "https://${ClearAirApi}.execute-api.${AWS::Region}.amazonaws.com"
   FetchForecastFunctionName:
     Value: !Ref FetchForecastFunction
   ForecastsTableName:

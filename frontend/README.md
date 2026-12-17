@@ -1,6 +1,22 @@
 # Frontend (friend's part)
 
-Build the website here with React + Vite, using `../data/mock_windows.json` until the real API is ready. The real API returns the same shape.
+Build the website here with React + Vite. Three ways to get data, all the same shape:
+1. `../data/mock_windows.json`: fixed sample, no setup
+2. **Local API with real data** (ask Dev or run it yourself):
+   `python backend/scripts/serve_local.py` → `http://localhost:8000`
+3. The AWS API (after Dev deploys): URL printed by `sam deploy` as `ApiUrl`
+
+Read the API address from an env variable so switching is one line in `frontend/.env`:
+```
+VITE_API_URL=http://localhost:8000
+```
+```js
+const API = import.meta.env.VITE_API_URL;
+const grounds  = await fetch(`${API}/grounds`).then(r => r.json());
+const windows  = await fetch(`${API}/grounds/${id}/windows`).then(r => r.json());
+const stations = await fetch(`${API}/stations?city=Delhi`).then(r => r.json());
+```
+Labels: `now.aqi` is the **official AQI (24-h average)**; `slots` are **hour by hour** and `slots[0]` is the current hour. They can differ a lot, so label them e.g. "Today's AQI" vs "Hour-by-hour forecast".
 
 Start:
 ```bash

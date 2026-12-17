@@ -20,13 +20,13 @@ from pathlib import Path
 import boto3
 from boto3.dynamodb.conditions import Attr
 
-import openmeteo
+from fetch_forecast import openmeteo
 
 log = logging.getLogger()
 log.setLevel(logging.INFO)
 
 FORECAST_TTL_DAYS = 30
-GROUNDS_FILE = Path(__file__).with_name("grounds.json")
+GROUNDS_FILE = Path(__file__).resolve().parents[1] / "config" / "grounds.json"
 
 _s3 = boto3.client("s3")
 _ddb = boto3.resource("dynamodb")

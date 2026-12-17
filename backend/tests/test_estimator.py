@@ -5,8 +5,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent / "src" / "recommend"))
-import estimator as E  # noqa: E402
+sys.path.insert(0, str(HERE.parent / "src"))
+from recommend import estimator as E  # noqa: E402
 
 IST = timezone(timedelta(hours=5, minutes=30))
 NOW = datetime(2026, 12, 17, 18, 30, tzinfo=IST)

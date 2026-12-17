@@ -16,7 +16,7 @@ from decimal import Decimal
 
 import boto3
 
-import cpcb
+from fetch_stations import cpcb
 
 log = logging.getLogger()
 log.setLevel(logging.INFO)
@@ -74,6 +74,7 @@ def handler(event, context):
                 "stationId": r["stationId"], "name": r["name"], "city": r["city"],
                 "state": r["state"], "lat": r["lat"], "lon": r["lon"],
                 "lastReportedAt": r["reportedAt"], "lastAqi": r["aqi"],
+                "lastAqiValid": r["aqiValid"], "lastDominant": r["dominant"],
                 "source": "cpcb",
             }))
 
