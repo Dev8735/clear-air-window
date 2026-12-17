@@ -109,7 +109,28 @@ def merge_hours(aq: dict, wx: dict) -> list[dict]:
         row = hours[t]
         row["aqiModel"] = model_aqi(row.get("pm25"), row.get("pm10"))
         out.append(row)
+    add_24h_average(out)
     return out
+
+
+def _mean(values: list, min_count: int) -> float | None:
+    vals = [v for v in values if v is not None]
+    return sum(vals) / len(vals) if len(vals) >= min_count else None
+
+
+def add_24h_average(hours: list[dict], min_count: int = 18) -> None:
+    """aqiModel24h = AQI of the trailing 24-h mean PM, matching how CPCB reports stations.
+
+    Station values are 24-h averages while aqiModel is hourly; compare like with like.
+    Needs >= min_count of the 24 hours present, else None (the first hours of the series).
+    """
+    for i, row in enumerate(hours):
+        window = hours[max(0, i - 23): i + 1]
+        if len(window) < min_count:
+            row["aqiModel24h"] = None
+            continue
+        row["aqiModel24h"] = model_aqi(_mean([h.get("pm25") for h in window], min_count),
+                                       _mean([h.get("pm10") for h in window], min_count))
 
 
 def fetch_forecasts(locations: list[dict], past_days: int = 1, forecast_days: int = 2) -> list[dict]:

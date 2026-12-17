@@ -1,7 +1,7 @@
 {
   "ground": {"id": "g1", "name": "Main Ground", "lat": 28.6139, "lon": 77.2090},
   "generatedAt": "2026-12-17T18:30:00+05:30",
-  "now": {"aqi": 212, "range": [190, 236], "confidence": "high", "label": "skip"},
+  "now": {"aqi": 212, "range": [190, 236], "confidence": "high", "label": "skip", "basis": "24h-average"},
   "slots": [
     {"start": "2026-12-17T19:00:00+05:30", "aqi": 260, "range": [225, 295], "confidence": "medium", "label": "skip"},
     {"start": "2026-12-17T21:00:00+05:30", "aqi": 310, "range": [260, 360], "confidence": "medium", "label": "skip"},

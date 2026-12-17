@@ -56,6 +56,16 @@ class MergeTests(unittest.TestCase):
         self.assertAlmostEqual(h["aqiModel"], 176.3, places=1)
 
 
+class Rolling24hTests(unittest.TestCase):
+    def test_trailing_mean_needs_enough_hours(self):
+        hours = [{"pm25": 30.0 if i < 12 else 90.0, "pm10": None} for i in range(30)]
+        openmeteo.add_24h_average(hours)
+        self.assertIsNone(hours[16]["aqiModel24h"])          # only 17 hours so far
+        self.assertEqual(hours[23]["aqiModel24h"], 100.0)    # (12 x 30 + 12 x 90) / 24 = 60 -> 100
+        # hour 29: window 6..29 = 6 x 30 + 18 x 90 -> mean 75 -> 150
+        self.assertEqual(hours[29]["aqiModel24h"], 150.0)
+
+
 class FetchTests(unittest.TestCase):
     def test_chunks_locations_and_keeps_order(self):
         locs = [{"locationId": f"station#s{i}", "kind": "station", "name": f"S{i}",

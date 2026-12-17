@@ -9,7 +9,8 @@ Helps a campus cricket captain pick **when and where** to practise during winter
 |---|---|---|
 | Station data fetcher (CPCB → DynamoDB + S3, every 15 min) | Dev | ✅ working locally, ready to deploy |
 | Forecast fetcher (Open-Meteo air quality + weather, hourly) | Dev | ✅ working locally, ready to deploy |
-| Trust-weighted estimator + API | Dev | ⏳ next |
+| Trust-weighted estimator (`backend/src/recommend/estimator.py`) | Dev | ✅ working locally |
+| Recommend API (Lambda + API Gateway) | Dev | ⏳ next |
 | Hide-a-station backtest | Dev | ⏳ |
 | Website: map, timeline, "Why?" panel | Friend | ⏳ (build against `data/mock_windows.json`) |
 
@@ -34,6 +35,7 @@ docs/      ROADMAP.md
 python -m unittest discover -s backend/tests -v
 python backend/scripts/run_local.py --city Delhi
 python backend/scripts/run_forecast_local.py      # also prints model-vs-real gap
+python backend/scripts/run_estimate_local.py --check   # windows per ground + quick hide-a-station check
 ```
 Without `DATAGOV_API_KEY` set, the script uses the public data.gov.in sample key (10 rows per call), which is fine for one city.
 
@@ -63,7 +65,9 @@ After that, it runs on its own every 15 minutes.
 - [Open-Meteo](https://open-meteo.com) Air Quality API (CAMS model: PM2.5, PM10, NO2, O3) + Weather API (wind, humidity, boundary-layer height), CC BY 4.0. PM concentrations are converted to Indian NAQI sub-indices.
 
 ### Early finding (17 Dec 2026, Delhi, 59 stations)
-The model reads about **1.5× too low** (median real/model AQI ratio) and puts most Delhi stations in the same few grid cells. So live stations must supply the detail across the city and correct the model's level, which is the job of our estimator.
+CPCB station AQI is a **24-hour average**, while the model is hourly with a strong day/night cycle (about 370 at night, about 130 in the afternoon). Compared fairly (model 24-h average vs station), the model's level is close to right in Delhi today (real/model ≈ 0.92). It still can't tell neighbourhoods apart: most stations fall in the same few grid cells. So live stations supply the detail across the city, and the bias-corrected model supplies the hour-by-hour shape.
+
+First hide-a-station check on one snapshot (57 stations, distance only): trust-weighted error 53 AQI (median 44) vs nearest station 73.5 (median 59), **28% more accurate**. The real ±range held the hidden value 51/57 times (89%; target 80%, so the range is slightly too cautious). The full 2-week backtest will tune D, T and the range.
 
 ## AI tools used
 - Claude Code (Anthropic): helped with code, tests and planning. Listed here as the rules require.
