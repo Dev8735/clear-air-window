@@ -1,6 +1,7 @@
 # secrets: never commit keys
 .env
 .env.*
+!.env.example
 *.pem
 .aws/
 
