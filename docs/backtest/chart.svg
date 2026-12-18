@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 422" role="img" aria-label="Average error by method: Nearest station 78.7; Plain average 56.9; Ours, current settings 57.8; Ours, tuned 57.7">
+<rect width="100%" height="100%" fill="#f3f5f4"/><g font-family="Barlow, Segoe UI, Arial, sans-serif" fill="#15211d">
+<text x="32" y="52" font-size="30" font-weight="600">How far off is each method?</text>
+<text x="32" y="84" font-size="18" fill="#4a5853">Average error in AQI points when a station is hidden. Shorter is better.</text>
+<text x="234" y="153" font-size="18" text-anchor="end" font-weight="400">Nearest station</text>
+<rect x="250" y="128" width="600.0" height="36" rx="4" fill="#8b9792"/>
+<text x="862.0" y="154" font-size="22" font-weight="600">78.7</text>
+<text x="234" y="215" font-size="18" text-anchor="end" font-weight="400">Plain average</text>
+<rect x="250" y="190" width="433.8" height="36" rx="4" fill="#8b9792"/>
+<text x="695.8" y="216" font-size="22" font-weight="600">56.9</text>
+<text x="234" y="277" font-size="18" text-anchor="end" font-weight="600">Ours, current settings</text>
+<rect x="250" y="252" width="440.7" height="36" rx="4" fill="#007a5e"/>
+<text x="702.7" y="278" font-size="22" font-weight="600">57.8</text>
+<text x="234" y="339" font-size="18" text-anchor="end" font-weight="400">Ours, tuned</text>
+<rect x="250" y="314" width="439.9" height="36" rx="4" fill="#8b9792"/>
+<text x="701.9" y="340" font-size="22" font-weight="600">57.7</text>
+<text x="32" y="396" font-size="16" fill="#4a5853">Early result: 2 hours, 59 stations in Delhi, 115 predictions</text>
+</g></svg>
