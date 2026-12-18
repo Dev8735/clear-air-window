@@ -28,7 +28,7 @@ Helps a campus cricket captain pick **when and where** to practise during winter
 - ✅ AWS SAM template (3 Lambdas, 3 DynamoDB tables, S3, EventBridge schedules, HTTP API)
 - ✅ AWS CLI + SAM CLI installed
 - ✅ Code pushed to GitHub
-- 🔄 Template validation and build
+- ✅ Template validation and build
 - ⏳ AWS account, IAM user, budget alert
 - ⏳ Store data.gov.in API key in SSM Parameter Store
 - ⏳ `sam deploy` to ap-south-1 (Mumbai)
