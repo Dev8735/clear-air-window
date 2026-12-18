@@ -4,15 +4,49 @@ Helps a campus cricket captain pick **when and where** to practise during winter
 
 > Built for the AWS × WeMakeDevs hackathon tour. All code was written during the event.
 
-## Status
-| Part | Owner | State |
-|---|---|---|
-| Station data fetcher (CPCB → DynamoDB + S3, every 15 min) | Dev | ✅ working locally, ready to deploy |
-| Forecast fetcher (Open-Meteo air quality + weather, hourly) | Dev | ✅ working locally, ready to deploy |
-| Trust-weighted estimator (`backend/src/recommend/estimator.py`) | Dev | ✅ working locally |
-| Recommend API (Lambda + API Gateway HTTP API) + local server | Dev | ✅ working locally, ready to deploy |
-| Hide-a-station backtest | Dev | ⏳ |
-| Website: map, timeline, "Why?" panel | Friend | ⏳ (build against `data/mock_windows.json`) |
+## Roadmap
+✅ done · 🔄 in progress · ⏳ pending
+
+### Phase 1: Data collection
+- ✅ Repo setup (structure, `.gitignore`, README)
+- ✅ Station data fetcher: CPCB live AQI → DynamoDB + raw copy in S3, every 15 min
+- ✅ Forecast fetcher: Open-Meteo air quality + weather, hourly
+
+### Phase 2: Estimation
+- ✅ Trust-weighted estimator: weight by distance and age, outlier check, AQI ± range, confidence label
+- ✅ Model bias correction using live stations
+- ✅ Best 2-hour play window (6:00–18:00)
+- ✅ Quick hide-a-station check: 28% more accurate than the nearest station
+- ✅ Unit tests (34 passing)
+
+### Phase 3: API
+- ✅ Recommend API: `/grounds`, `/grounds/{id}/windows`, `/stations`
+- ✅ Local API server for testing without AWS
+- ✅ API contract sample (`data/mock_windows.json`)
+
+### Phase 4: AWS deploy
+- ✅ AWS SAM template (3 Lambdas, 3 DynamoDB tables, S3, EventBridge schedules, HTTP API)
+- ✅ AWS CLI + SAM CLI installed
+- ✅ Code pushed to GitHub
+- 🔄 Template validation and build
+- ⏳ AWS account, IAM user, budget alert
+- ⏳ Store data.gov.in API key in SSM Parameter Store
+- ⏳ `sam deploy` to ap-south-1 (Mumbai)
+- ⏳ Run both fetchers once and test the live API URL
+
+### Phase 5: Website
+- ⏳ React + Vite app with map (Leaflet): ground + nearby stations
+- ⏳ "Now" AQI card with ± range and Go / Light / Skip
+- ⏳ 24-hour slot timeline with the best window highlighted
+- ⏳ "Why?" panel (stations used, reasons)
+- ⏳ Real campus grounds in `backend/src/config/grounds.json`
+- ⏳ Host on AWS Amplify
+
+### Phase 6: Proof and submission
+- ⏳ 2-week hide-a-station backtest on collected data; tune distance/age scales and the ± range
+- ⏳ Architecture diagram
+- ⏳ Writeup
+- ⏳ Demo video under 3 minutes (showing AWS) on YouTube
 
 ## Architecture
 ```
@@ -34,7 +68,7 @@ Website ─▶ API Gateway (HTTP API) ─▶ Lambda recommend ─▶ reads Stati
 ```
 backend/   template.yaml (AWS SAM) · src/ (one shared code folder for all Lambdas:
            fetch_stations · fetch_forecast · recommend · config/grounds.json) · tests · scripts/
-frontend/  React website (friend)
+frontend/  React website
 data/      mock_windows.json (API contract sample) · local/ (git-ignored)
 docs/      ROADMAP.md
 ```
