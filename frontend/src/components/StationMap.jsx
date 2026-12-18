@@ -78,7 +78,7 @@ function StationPopup({ s, used = false }) {
     <>
       <strong>{shortName(s.name)}</strong><br />
       24-hour AQI {s.aqi}, {VERDICTS[labelFor(s.aqi)].word.toLowerCase()} level<br />
-      {ageLabel(s.ageMin)} old, {s.distanceKm.toFixed(1)} km away
+      {ageLabel(s.ageMin)} old{s.distanceKm != null && `, ${s.distanceKm.toFixed(1)} km away`}
       {used && <><br />Trust {s.weight.toFixed(2)}</>}
     </>
   );

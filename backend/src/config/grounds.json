@@ -1,4 +1,6 @@
 [
-  {"id": "arun-jaitley-stadium", "name": "Arun Jaitley Stadium", "city": "Delhi", "lat": 28.6379, "lon": 77.2432,
-   "_note": "Starter entry. Friend: replace with the team's real grounds (check lat/lon on Google Maps)."}
+  {"id": "yamuna-sports-complex", "name": "Yamuna Sports Complex", "city": "Delhi", "lat": 28.6631, "lon": 77.3119},
+  {"id": "rohini-sports-complex", "name": "Rohini Sports Complex", "city": "Delhi", "lat": 28.7115, "lon": 77.1297},
+  {"id": "saket-sports-complex", "name": "Saket Sports Complex", "city": "Delhi", "lat": 28.5253, "lon": 77.2122},
+  {"id": "dwarka-sector-11-sports-complex", "name": "Dwarka Sector 11 Sports Complex", "city": "Delhi", "lat": 28.5911, "lon": 77.0553}
 ]

@@ -20,7 +20,8 @@ async function getJson(path, signal, cache = 'default') {
  */
 export async function loadGrounds(signal, fresh = false) {
   const cache = fresh ? 'reload' : 'default';
-  const grounds = await getJson('/grounds', signal, cache);
+  // Never reuse a cached list: after a deploy it can name grounds that no longer exist.
+  const grounds = await getJson('/grounds', signal, 'no-cache');
   const results = await Promise.allSettled(
     grounds.map((g) => getJson(`/grounds/${encodeURIComponent(g.id)}/windows`, signal, cache)),
   );
@@ -40,7 +41,7 @@ export async function loadSample() {
     import('./sample/stations.json'),
   ]);
   return {
-    grounds: grounds.default.map((g) => ({ ...g, windows: windows.default })),
+    grounds: grounds.default.map((g) => ({ ...g, windows: windows.default[g.id] ?? null })),
     stations: stations.default,
   };
 }

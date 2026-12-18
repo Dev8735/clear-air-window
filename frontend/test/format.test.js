@@ -41,6 +41,18 @@ test('grounds rank cleanest first, missing forecasts last', () => {
   assert.deepEqual(f.rankGrounds([g('x'), g('b', 140), g('a', 90)]).map((r) => r.id), ['a', 'b', 'x']);
 });
 
+test('names a cleanest ground only when the gap beats the likely range', () => {
+  const g = (id, aqi, range) => ({
+    id, windows: { best: { start: at(14), end: at(16), aqi }, slots: [slot(14, aqi, range), slot(15, aqi, range)] },
+  });
+  const lead = g('a', 60, [30, 90]);
+  assert.equal(f.compareGrounds([g('b', 68, [35, 100]), lead]).verdict, 'tie');
+  assert.equal(f.compareGrounds([g('b', 140, [100, 180]), lead]).verdict, 'clear');
+  const mixed = f.compareGrounds([g('c', 200, [150, 250]), g('b', 90, [60, 120]), lead]);
+  assert.deepEqual([mixed.verdict, mixed.leader.id, mixed.tied.map((t) => t.id)], ['partial', 'a', ['b']]);
+  assert.equal(f.compareGrounds([lead, { id: 'x', windows: null }]), null);
+});
+
 test('chart always shows all three zones', () => {
   assert.equal(f.chartMax([slot(1, 50, [20, 80])]), 300);
   assert.equal(f.chartMax([slot(1, 300, [150, 429])]), 500);

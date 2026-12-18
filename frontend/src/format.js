@@ -73,6 +73,19 @@ export function rankGrounds(grounds) {
   return [...grounds].sort((a, b) => (aqi(a) === aqi(b) ? 0 : aqi(a) - aqi(b)));
 }
 
+/**
+ * Can we really name a cleanest ground? A ground ties with the leader when its estimate
+ * sits inside the leader's likely range: the gap is then smaller than our margin of error.
+ */
+export function compareGrounds(grounds) {
+  const ranked = rankGrounds(grounds).filter((g) => g.windows?.best);
+  if (ranked.length < 2) return null;
+  const [leader, ...rest] = ranked;
+  const range = windowDetails(leader.windows).range;
+  const tied = range ? rest.filter((g) => g.windows.best.aqi <= range[1]) : rest;
+  return { leader, tied, verdict: !tied.length ? 'clear' : tied.length === rest.length ? 'tie' : 'partial' };
+}
+
 /** Top of the chart: the next hundred above the data, and never below 300 so all three zones show. */
 export const chartMax = (slots) =>
   Math.max(300, Math.ceil(Math.max(0, ...slots.map((s) => s.range?.[1] ?? s.aqi)) / 100) * 100);
