@@ -39,23 +39,20 @@ Helps a campus cricket captain pick **when and where** to practise during winter
 - ✅ "Now" AQI card with ± range and Go / Light / Skip
 - ✅ 24-hour slot timeline with the best window highlighted
 - ✅ "Why?" panel (stations used, reasons)
-- ⏳ Real campus grounds in `backend/src/config/grounds.json`
+- ✅ Four Delhi grounds in `backend/src/config/grounds.json`
 - ⏳ Host on AWS Amplify
 
 ### Phase 6: Proof and submission
 - ⏳ 2-week hide-a-station backtest on collected data; tune distance/age scales and the ± range
-- ⏳ Architecture diagram
+- ✅ Architecture diagram
 - ⏳ Writeup
 - ⏳ Demo video under 3 minutes (showing AWS) on YouTube
 
 ## Architecture
-```
-EventBridge (rate 15 min) ─▶ Lambda fetch_stations ─▶ DynamoDB Readings / Stations
-                                     └──────────────▶ S3 raw/cpcb/YYYY/MM/DD/HHMM.json
-EventBridge (rate 1 h)    ─▶ Lambda fetch_forecast ─▶ DynamoDB Forecasts (past 24 h + next 48 h per ground/station)
-                                     └──────────────▶ S3 raw/openmeteo/YYYY/MM/DD/HH.json
-Website ─▶ API Gateway (HTTP API) ─▶ Lambda recommend ─▶ reads Stations + Forecasts ─▶ trust-score estimator
-```
+![Outside data flows from CPCB and Open-Meteo through scheduled Lambdas into DynamoDB and S3. The captain's phone loads the site from Amplify and calls API Gateway, which runs the recommend Lambda.](docs/architecture.svg)
+
+- **S3 paths:** `raw/cpcb/YYYY/MM/DD/HHMM.json` and `raw/openmeteo/YYYY/MM/DD/HH.json` (UTC)
+- **For slides or video:** `docs/architecture.png`
 
 ## API
 | Route | Returns |
@@ -70,7 +67,7 @@ backend/   template.yaml (AWS SAM) · src/ (one shared code folder for all Lambd
            fetch_stations · fetch_forecast · recommend · config/grounds.json) · tests · scripts/
 frontend/  React website
 data/      mock_windows.json (API contract sample) · local/ (git-ignored)
-docs/      ROADMAP.md
+docs/      ROADMAP.md · architecture.svg · DEMO_SCRIPT.md · backtest/
 ```
 
 ## Run locally (no AWS needed)
@@ -102,12 +99,13 @@ Check it works:
 ```bash
 sam remote invoke FetchStationsFunction --stack-name clear-air-window
 sam remote invoke FetchForecastFunction --stack-name clear-air-window
-curl <ApiUrl>/grounds/arun-jaitley-stadium/windows     # ApiUrl is printed by sam deploy
+curl <ApiUrl>/grounds/yamuna-sports-complex/windows     # ApiUrl is printed by sam deploy
 ```
 After that, stations refresh every 15 minutes and forecasts every hour on their own.
 
 ## Data sources
 - **CPCB real-time AQI** via [data.gov.in](https://data.gov.in) ("Real time Air Quality Index from various locations"). Values are CPCB AQI sub-indices; a station's AQI is its highest sub-index (valid when ≥ 3 pollutants incl. PM2.5 or PM10).
+- Ground locations and map tiles: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors.
 - [Open-Meteo](https://open-meteo.com) Air Quality API (CAMS model: PM2.5, PM10, NO2, O3) + Weather API (wind, humidity, boundary-layer height), CC BY 4.0. PM concentrations are converted to Indian NAQI sub-indices.
 
 ### Early finding (17 Dec 2026, Delhi, 59 stations)
