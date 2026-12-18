@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="t d">
+<title id="t">Clear Air Window architecture</title>
+<desc id="d">EventBridge runs two Lambdas. fetch_stations saves CPCB readings to DynamoDB and S3 every 15 minutes. fetch_forecast saves Open-Meteo forecasts every hour. The captain's phone loads the website from Amplify Hosting and calls API Gateway, which runs the recommend Lambda. It reads Stations and Forecasts from DynamoDB.</desc>
+<defs>
+  <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#15211d"/></marker>
+  <style>
+    text { font-family: Barlow, "Segoe UI", Arial, sans-serif; fill: #15211d; font-size: 18px }
+    .h { font-size: 34px; font-weight: 600 } .c { font-size: 22px; font-weight: 600 }
+    .n { font-size: 20px; font-weight: 600 } .s { fill: #4a5853; font-size: 17px }
+    .w, .w tspan { fill: #fff } .box { fill: #fff; stroke: #9aa7a1; stroke-width: 1.5 }
+    .fn { fill: #00614b } .line { fill: none; stroke: #15211d; stroke-width: 2; marker-end: url(#a) }
+    .trig { fill: #fff; stroke: #15211d; stroke-width: 1.5 } .l { font-size: 18.5px }
+  </style>
+</defs>
+<rect width="1600" height="900" fill="#f3f5f4"/>
+<text x="40" y="54" class="h">How Clear Air Window works</text>
+
+<rect x="290" y="126" width="1000" height="704" rx="14" fill="#e6ece9" stroke="#9aa7a1" stroke-width="1.5"/>
+<text x="40" y="108" class="c">Outside data</text>
+<text x="340" y="108" class="c">Collect</text>
+<text x="680" y="108" class="c">Store</text>
+<text x="1010" y="108" class="c">Answer</text>
+<text x="1360" y="108" class="c">Use</text>
+
+<!-- outside data -->
+<rect x="40" y="210" width="210" height="100" rx="8" class="box"/>
+<text x="58" y="246" class="n">CPCB stations</text><text x="58" y="274" class="s">Live AQI through</text><text x="58" y="296" class="s">data.gov.in</text>
+<rect x="40" y="440" width="210" height="100" rx="8" class="box"/>
+<text x="58" y="476" class="n">Open-Meteo</text><text x="58" y="504" class="s">Air quality and</text><text x="58" y="526" class="s">weather forecast</text>
+
+<!-- collect -->
+<rect x="340" y="146" width="230" height="38" rx="19" class="trig"/><text x="455" y="171" text-anchor="middle">EventBridge, every 15 min</text>
+<path d="M455 184V208" class="line"/>
+<rect x="340" y="210" width="230" height="100" rx="8" class="fn"/>
+<text x="358" y="243" class="n w l">Lambda fetch_stations</text><text x="358" y="270" class="s w">API key comes from</text><text x="358" y="293" class="s w">SSM Parameter Store</text>
+<rect x="340" y="376" width="230" height="38" rx="19" class="trig"/><text x="455" y="401" text-anchor="middle">EventBridge, every hour</text>
+<path d="M455 414V438" class="line"/>
+<rect x="340" y="440" width="230" height="100" rx="8" class="fn"/>
+<text x="358" y="473" class="n w l">Lambda fetch_forecast</text><text x="358" y="500" class="s w">For every ground</text><text x="358" y="523" class="s w">and Delhi station</text>
+
+<!-- store -->
+<rect x="660" y="146" width="270" height="424" rx="10" fill="none" stroke="#15211d" stroke-width="1.5" stroke-dasharray="5 5"/>
+<text x="680" y="178" class="n">DynamoDB</text>
+<rect x="680" y="196" width="230" height="66" rx="8" class="box"/><text x="698" y="224" class="n">Readings</text><text x="698" y="248" class="s">Every reading, 60 days</text>
+<rect x="680" y="280" width="230" height="66" rx="8" class="box"/><text x="698" y="308" class="n">Stations</text><text x="698" y="332" class="s">Place and latest AQI</text>
+<rect x="680" y="474" width="230" height="66" rx="8" class="box"/><text x="698" y="502" class="n">Forecasts</text><text x="698" y="526" class="s">Past 24 h, next 48 h</text>
+<rect x="680" y="640" width="230" height="90" rx="8" class="box"/><text x="698" y="674" class="n">S3 raw files</text><text x="698" y="700" class="s">Kept for the</text><text x="698" y="720" class="s">accuracy backtest</text>
+
+<!-- answer -->
+<rect x="1010" y="196" width="230" height="76" rx="8" class="box"/><text x="1028" y="228" class="n">API Gateway</text><text x="1028" y="254" class="s">HTTP API</text>
+<rect x="1010" y="350" width="230" height="168" rx="8" class="fn"/>
+<text x="1028" y="384" class="n w">Lambda recommend</text><text x="1028" y="413" class="s w">Weighs stations by</text><text x="1028" y="436" class="s w">distance and age, adds</text><text x="1028" y="459" class="s w">a ± range, corrects the</text><text x="1028" y="482" class="s w">forecast and finds the</text><text x="1028" y="505" class="s w">best 2 hours</text>
+<rect x="1010" y="640" width="230" height="90" rx="8" class="box"/><text x="1028" y="674" class="n">Amplify Hosting</text><text x="1028" y="700" class="s">React website, built</text><text x="1028" y="720" class="s">from GitHub main</text>
+
+<!-- use -->
+<rect x="1360" y="350" width="200" height="168" rx="8" class="box"/>
+<text x="1378" y="384" class="n">Captain’s phone</text><text x="1378" y="413" class="s">Go, Light practice</text><text x="1378" y="436" class="s">or Skip, and the</text><text x="1378" y="459" class="s">best 2-hour window</text><text x="1378" y="494" class="s">Map: OpenStreetMap</text>
+
+<!-- flows -->
+<path d="M250 260H338" class="line"/>
+<path d="M250 490H338" class="line"/>
+<path d="M570 229H678" class="line"/>
+<path d="M570 297H678" class="line"/>
+<path d="M680 330H616V465H572" class="line"/>
+<path d="M570 507H678" class="line"/>
+<path d="M340 297H314V685" fill="none" stroke="#15211d" stroke-width="2"/>
+<path d="M455 540V685" fill="none" stroke="#15211d" stroke-width="2"/>
+<path d="M314 685H678" class="line"/>
+<path d="M910 313H970V400H1008" class="line"/>
+<path d="M910 507H970V468H1008" class="line"/>
+<path d="M1125 274V348" class="line" marker-start="url(#a)"/>
+<path d="M1460 350V234H1242" class="line" marker-start="url(#a)"/>
+<path d="M1240 685H1460V520" class="line"/>
+
+<text x="340" y="790" class="n">AWS Mumbai (ap-south-1)</text><text x="600" y="790">CloudWatch Logs and X-Ray tracing cover all three Lambdas.</text>
+<text x="40" y="868" class="s">Backend deployed with AWS SAM. No servers to manage.</text>
+</svg>

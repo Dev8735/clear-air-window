@@ -5,7 +5,7 @@
 
 Try:
     http://localhost:8000/grounds
-    http://localhost:8000/grounds/arun-jaitley-stadium/windows
+    http://localhost:8000/grounds/yamuna-sports-complex/windows
     http://localhost:8000/stations?city=Delhi
 
 Same routes and answers as the AWS API, so the frontend can switch by changing
