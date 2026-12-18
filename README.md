@@ -35,10 +35,10 @@ Helps a campus cricket captain pick **when and where** to practise during winter
 - ⏳ Run both fetchers once and test the live API URL
 
 ### Phase 5: Website
-- ⏳ React + Vite app with map (Leaflet): ground + nearby stations
-- ⏳ "Now" AQI card with ± range and Go / Light / Skip
-- ⏳ 24-hour slot timeline with the best window highlighted
-- ⏳ "Why?" panel (stations used, reasons)
+- ✅ React + Vite app with map (Leaflet): ground + nearby stations
+- ✅ "Now" AQI card with ± range and Go / Light / Skip
+- ✅ 24-hour slot timeline with the best window highlighted
+- ✅ "Why?" panel (stations used, reasons)
 - ⏳ Real campus grounds in `backend/src/config/grounds.json`
 - ⏳ Host on AWS Amplify
 
@@ -116,3 +116,4 @@ First hide-a-station check on one snapshot (57 stations, distance only): trust-w
 
 ## AI tools used
 - Claude Code (Anthropic): helped with code, tests and planning. Listed here as the rules require.
+- Design guidance while building the website: [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) and [Taste Skill](https://github.com/leonxlnx/taste-skill).

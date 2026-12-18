@@ -1,0 +1,22 @@
+# AWS Amplify Hosting: builds the website in frontend/.
+# In the Amplify console set the environment variable VITE_API_URL to the ApiUrl
+# printed by `sam deploy`. Without it the site shows the saved sample data.
+version: 1
+applications:
+  - appRoot: frontend
+    frontend:
+      phases:
+        preBuild:
+          commands:
+            - npm ci
+        build:
+          commands:
+            - npm test
+            - npm run build
+      artifacts:
+        baseDirectory: dist
+        files:
+          - '**/*'
+      cache:
+        paths:
+          - node_modules/**/*
