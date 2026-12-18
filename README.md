@@ -80,6 +80,7 @@ python backend/scripts/run_local.py --city Delhi
 python backend/scripts/run_forecast_local.py      # also prints model-vs-real gap
 python backend/scripts/run_estimate_local.py --check   # windows per ground + quick hide-a-station check
 python backend/scripts/serve_local.py              # the API on http://localhost:8000 with local data
+python backend/scripts/backtest.py                 # accuracy test on all saved readings -> docs/backtest/
 ```
 Without `DATAGOV_API_KEY` set, the script uses the public data.gov.in sample key (10 rows per call), which is fine for one city.
 
