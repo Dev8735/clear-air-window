@@ -13,7 +13,7 @@ Target: **2 min 40 s** (limit 3 min). Fill in every `[bracket]` on recording day
 | 1:27 | Architecture diagram | It all runs on AWS, with no servers to manage. EventBridge starts one Lambda every 15 minutes for live station readings, and another every hour for the forecast. |
 | 1:41 | AWS console: Lambda functions, then a DynamoDB table with fresh items | Here they are running. The readings land in DynamoDB, and the raw files go to S3. |
 | 1:53 | Console: API Gateway, then Amplify | When a captain opens the site, API Gateway calls a third Lambda, which works out the answer. Amplify hosts the website. |
-| 2:05 | Accuracy chart from `docs/backtest/chart.svg` | Does it work? We hid each station and predicted it from the others. Across `[N]` predictions, our error was `[X]` percent lower than using the nearest station. And our range held the real value `[Y]` percent of the time. |
+| 2:05 | Accuracy chart from `docs/backtest/chart.svg` | Does it work? We hid each station and predicted it from the others. In an early test, with 230 predictions over 4 hours, our error was 23 percent lower than using the nearest station. And our range held the real value 84 percent of the time. |
 | 2:24 | Back to the verdict on the phone | Next, we want to add more cities and send alerts when a clear window opens. |
 | 2:32 | Title card: Clear Air Window, site link, both names | Clear Air Window. Know when to play, and how sure we are. |
 
@@ -26,22 +26,22 @@ Target: **2 min 40 s** (limit 3 min). Fill in every `[bracket]` on recording day
 | Bracket | Source |
 |---|---|
 | Station values, verdict, AQI, range | The live site at the moment you record. Say what is on screen. |
-| `[N]` | "predictions" at the top of `docs/backtest/report.md` |
-| `[X]` | "Ours, current settings ... less error than the nearest station" in the same report |
-| `[Y]` | "The ± range held the real value" in the same report |
+| 230 predictions, 4 hours | Top of `docs/backtest/report.md` |
+| 23 percent | "Ours, current settings ... less error than the nearest station" in the same report |
+| 84 percent | "The ± range held the real value" in the same report |
 
-Use these only once the "Early result" note is gone from the report (24 different hours of data).
+Always say "early test" while the report still has its "Early result" note.
 
 ## Claims to avoid
 - **"Most accurate" or "better than an average".** So far we are level with a plain average. The chart shows that bar too, so be ready for the question: "Yes, for AQI right now a plain average does as well. What we add is an honest range, hour-by-hour forecasts and a clear reason."
-- **"28% more accurate"** from the early README test. Use the final backtest number.
+- **"28% more accurate"** from the early README test. Use the backtest number above.
 - **"Safe to play".** Say "cleaner" or "expected AQI". The site is planning guidance, not medical advice.
 
 ## Before you record
 - [ ] `sam deploy` done and both fetchers have run on schedule at least twice
 - [ ] Website live on Amplify with `VITE_API_URL` set, and the top bar says "Updated", not "Sample data"
 - [ ] Pick the ground to film. Dwarka Sector 11 works well: its nearby stations disagree
-- [ ] Backtest rerun, chart and brackets filled in
+- [ ] Accuracy numbers match `docs/backtest/report.md`
 - [ ] Console tabs already open: Lambda, DynamoDB items, S3, API Gateway, Amplify
 - [ ] **Hide private details:** AWS account ID, email, billing page, API key in Parameter Store
 - [ ] Browser zoom at 125%, notifications off, bookmarks bar hidden

@@ -1,98 +1,108 @@
 {
- "generatedAt": "18 Dec 2026, 11:45 IST",
+ "generatedAt": "20 Dec 2026, 00:30 IST",
  "now": {
-  "cases": 115,
+  "cases": 230,
   "stations": 59,
-  "hours": 2,
-  "scoredHours": 2,
+  "hours": 4,
+  "scoredHours": 4,
   "timeSplit": false,
   "firstHour": "2026-12-18T10:00:00+05:30",
-  "lastHour": "2026-12-18T11:00:00+05:30",
+  "lastHour": "2026-12-18T13:00:00+05:30",
   "meanError": {
-   "nearest": 78.7,
-   "average": 56.9,
-   "ours": 57.8,
-   "tuned": 57.7
+   "nearest": 72.9,
+   "average": 55.5,
+   "ours": 56.4,
+   "tuned": 55.3
   },
   "medianError": {
-   "nearest": 55,
-   "average": 60.4,
-   "ours": 59,
-   "tuned": 60
+   "nearest": 56.0,
+   "average": 59.5,
+   "ours": 55.0,
+   "tuned": 56.5
   },
   "gain": {
    "ours_vs_nearest": {
-    "pct": 26.6,
-    "low": 13.9,
-    "high": 36.5,
+    "pct": 22.7,
+    "low": 9.0,
+    "high": 33.9,
     "clear": true
    },
    "ours_vs_average": {
     "pct": -1.6,
-    "low": -6.5,
-    "high": 3.3,
+    "low": -7.0,
+    "high": 3.5,
     "clear": false
    },
    "tuned_vs_nearest": {
-    "pct": 26.7,
-    "low": 12.2,
-    "high": 37.4,
+    "pct": 24.2,
+    "low": 9.9,
+    "high": 36.2,
     "clear": true
    },
    "tuned_vs_average": {
-    "pct": -1.5,
-    "low": -4.6,
-    "high": 1.4,
+    "pct": 0.4,
+    "low": -2.9,
+    "high": 3.4,
     "clear": false
    }
   },
   "errorByDistanceKm": {
-   "2.0": 61.7,
-   "3.0": 59.5,
-   "5.0": 57.8,
-   "8.0": 57.2,
-   "12.0": 57.2,
-   "20.0": 57.0,
-   "40.0": 56.9
+   "2.0": 59.9,
+   "3.0": 58.0,
+   "5.0": 56.4,
+   "8.0": 55.8,
+   "12.0": 55.7,
+   "20.0": 55.4,
+   "40.0": 55.3
   },
   "tunedDistanceKm": [
    40.0,
-   8.0,
    40.0,
-   8.0,
+   40.0,
+   40.0,
    40.0
   ],
   "coverage": {
    "target": 0.8,
-   "current": 0.826,
-   "tuned": 0.809,
-   "currentMultiplier": 0.98
+   "current": 0.843,
+   "tuned": 0.8,
+   "currentMultiplier": 0.92
   },
   "confidence": {
-   "low": 89,
-   "medium": 26
+   "low": 184,
+   "medium": 46
   }
  },
- "stale": null,
+ "stale": {
+  "cases": 115,
+  "errorByFreshnessH": {
+   "1.0": 56.2,
+   "2.0": 55.7,
+   "4.0": 55.4,
+   "8.0": 55.3,
+   "16.0": 55.2,
+   "ignore age": 55.2
+  }
+ },
  "forecast": {
   "same hour": {
-   "cases": 115,
-   "error": 59.6,
-   "uncorrectedError": 78.7,
-   "coverage": 0.965,
-   "rangeMultiplier": 0.74,
+   "cases": 230,
+   "error": 58.0,
+   "uncorrectedError": 82.6,
+   "coverage": 0.957,
+   "rangeMultiplier": 0.68,
    "confidence": {
-    "low": 115
+    "low": 230
    }
   },
   "1 to 6 h ahead": {
-   "cases": 56,
-   "error": 60.8,
-   "uncorrectedError": 82.5,
-   "coverage": 0.946,
+   "cases": 336,
+   "error": 59.9,
+   "uncorrectedError": 86.3,
+   "coverage": 0.917,
    "rangeMultiplier": 0.82,
    "confidence": {
-    "low": 56
+    "low": 336
    }
   }
  }

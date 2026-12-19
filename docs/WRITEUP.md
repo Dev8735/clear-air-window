@@ -61,19 +61,22 @@ There are no servers to manage: each function runs only when a schedule or a vis
 
 ## Does it work?
 
-We hid each station in turn, predicted it from the others, and compared the result with its real AQI. Over `[hours]` hours and `[predictions]` predictions in Delhi:
+We hid each station in turn, predicted it from the others, and compared the result with its real AQI. **This is an early result:** 230 predictions at 59 Delhi stations, but only 4 hours of data, from 10 am to 1 pm on 18 December.
 
 | Method | Average error (AQI points) |
 |---|---|
-| Nearest station | `[nearest]` |
-| Plain average of all stations within 25 km | `[average]` |
-| Clear Air Window | `[ours]` |
+| Nearest station | 72.9 |
+| Plain average of all stations within 25 km | 55.5 |
+| Clear Air Window | 56.4 |
 
-- Our error was `[X]`% lower than using the nearest station (plausible range `[low]`% to `[high]`%).
-- Compared with a plain average, `[we found no clear difference / our error was Z% lower]`.
-- Our range held the real value `[Y]`% of the time. We aimed for 80%.
+- Our error was 23% lower than using the nearest station (plausible range 9% to 34%).
+- Compared with a plain average, we found no clear difference.
+- Our range held the real value 84% of the time. We aimed for 80%.
+- Correcting the raw forecast with live stations cut its error from 83 to 58 AQI points. We checked this on 24-hour averages.
 
-**What this does not prove.** The test covers one city over a few winter days. Stations publish 24-hour averages, so we could test our estimate of the official AQI, but not each hour of the forecast.
+**Why only 4 hours.** Our laptop collector stopped on the afternoon of 18 December. When we restarted it the next day, the government feed had stopped listing any Delhi stations. The app kept working from the forecast alone, widened its range and marked its answers as low confidence. Our AWS pipeline now saves the feed every 15 minutes, so the same test can run again on more data.
+
+**What this does not prove.** The test covers one city on one winter day. It is too short to show that our distance and age settings beat a simple average. Stations publish 24-hour averages, so we could test our estimate of the official AQI, but not each hour of the forecast.
 
 ## What was hard
 
@@ -111,10 +114,9 @@ We hid each station in turn, predicted it from the others, and compared the resu
 ## Before submitting (delete this section)
 
 - [ ] **Links:** Amplify URL and YouTube link, both opened in a private window
-- [ ] **Accuracy numbers:** run `python backend/scripts/backtest.py` and copy from `docs/backtest/report.md`. Wait until the "Early result" note is gone
+- [ ] **Accuracy numbers:** filled in from the 18 December data. If Delhi readings return in time, rerun `python backend/scripts/backtest.py` and update them here, in the README and in the demo script
 - [ ] **Plain average line:** keep the wording that matches the report, even if it isn't in our favour
 - [ ] **"What was hard", second point:** check it still matches the final result
 - [ ] **AWS table:** remove anything that isn't live on the day
-- [ ] **README:** replace the early "28% more accurate" claim with the same final numbers
 - [ ] **Team:** check the roles with Dev
 - [ ] **Format:** compare with the hackathon's required questions and word limit
