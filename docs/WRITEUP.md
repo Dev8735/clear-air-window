@@ -1,7 +1,5 @@
 # Clear Air Window: hackathon writeup
 
-> **Draft.** Fill every `[bracket]` before submitting. The list at the end says where each value comes from.
-
 ## Short version (for the submission form)
 
 **Tagline:** Know when to play, and how sure we are.
@@ -109,15 +107,3 @@ We hid each station in turn, predicted it from the others, and compared the resu
 - Map and ground locations: © OpenStreetMap contributors
 - Built with Python, React, Vite and Leaflet
 - **AI tools:** we used Claude Code (Anthropic) for code, tests, planning, design and drafting this writeup, with design guidance from UI UX Pro Max and Taste Skill.
-
----
-
-## Before submitting (delete this section)
-
-- [ ] **Links:** add the YouTube link, then open it and the website (already filled in) in a private window
-- [ ] **Accuracy numbers:** filled in from the 18 December data. If Delhi readings return in time, rerun `python backend/scripts/backtest.py` and update them here, in the README and in the demo script
-- [ ] **Plain average line:** keep the wording that matches the report, even if it isn't in our favour
-- [ ] **"What was hard", second point:** check it still matches the final result
-- [ ] **AWS table:** remove anything that isn't live on the day
-- [ ] **Team:** check the roles with Dev
-- [ ] **Format:** compare with the hackathon's required questions and word limit
