@@ -40,7 +40,7 @@ Helps a campus cricket captain pick **when and where** to practise during winter
 - ✅ 24-hour slot timeline with the best window highlighted
 - ✅ "Why?" panel (stations used, reasons)
 - ✅ Four Delhi grounds in `backend/src/config/grounds.json`
-- ⏳ Host on AWS Amplify
+- ✅ Host on AWS Amplify: https://main.d7fji0spj8g1d.amplifyapp.com
 
 ### Phase 6: Proof and submission
 - ✅ Hide-a-station backtest: first run on 18 Dec data ([report](docs/backtest/report.md))

@@ -8,7 +8,7 @@
 
 **Summary:** Clear Air Window helps a campus cricket captain in Delhi pick the cleanest two hours to practise during winter smog. It weighs nearby air-quality stations by distance and by the age of their readings, corrects a 24-hour forecast with that live data, and gives a clear answer: Go, Light practice or Skip. Every number comes with a likely range, and when two grounds are too close to call, it says so.
 
-**Links:** Website `[Amplify URL]` · Code https://github.com/Dev8735/clear-air-window · Video `[YouTube URL]`
+**Links:** Website https://main.d7fji0spj8g1d.amplifyapp.com · Code https://github.com/Dev8735/clear-air-window · Video `[YouTube URL]`
 
 ## The problem
 
@@ -83,6 +83,7 @@ We hid each station in turn, predicted it from the others, and compared the resu
 - **Two numbers that look like a contradiction.** The page could say "AQI 281" and "Go this afternoon" at once. One is a 24-hour average and the other an hourly forecast. We show both, label them and explain the gap.
 - **Our first accuracy claim was too simple.** We beat the nearest station early on, then built a stricter test and found that a plain average did about as well for current AQI. So we stopped claiming to be the most accurate, and focused on honest ranges, the forecast and clear reasons.
 - **Choosing a ground.** On 18 December, the best windows at all four grounds were within 10 AQI points of each other, far less than our margin of error. A ranking would have looked precise and meant nothing, so the page says "Too close to call".
+- **Our main data source went quiet.** By 19 December the government feed had stopped listing every Delhi station. The app fell back to the forecast alone, with a wider range and a low confidence label, instead of showing old readings as if they were fresh.
 
 ## What we learned
 
@@ -113,7 +114,7 @@ We hid each station in turn, predicted it from the others, and compared the resu
 
 ## Before submitting (delete this section)
 
-- [ ] **Links:** Amplify URL and YouTube link, both opened in a private window
+- [ ] **Links:** add the YouTube link, then open it and the website (already filled in) in a private window
 - [ ] **Accuracy numbers:** filled in from the 18 December data. If Delhi readings return in time, rerun `python backend/scripts/backtest.py` and update them here, in the README and in the demo script
 - [ ] **Plain average line:** keep the wording that matches the report, even if it isn't in our favour
 - [ ] **"What was hard", second point:** check it still matches the final result
