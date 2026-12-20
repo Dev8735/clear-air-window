@@ -16,8 +16,8 @@ Helps a campus cricket captain pick **when and where** to practise during winter
 - ✅ Trust-weighted estimator: weight by distance and age, outlier check, AQI ± range, confidence label
 - ✅ Model bias correction using live stations
 - ✅ Best 2-hour play window (6:00–18:00)
-- ✅ Quick hide-a-station check: 28% more accurate than the nearest station
-- ✅ Unit tests (34 passing)
+- ✅ Hide-a-station check: 23% less error than the nearest station (early result, 4 hours of data)
+- ✅ Unit tests (46 passing)
 
 ### Phase 3: API
 - ✅ Recommend API: `/grounds`, `/grounds/{id}/windows`, `/stations`
@@ -29,10 +29,10 @@ Helps a campus cricket captain pick **when and where** to practise during winter
 - ✅ AWS CLI + SAM CLI installed
 - ✅ Code pushed to GitHub
 - ✅ Template validation and build
-- ⏳ AWS account, IAM user, budget alert
-- ⏳ Store data.gov.in API key in SSM Parameter Store
-- ⏳ `sam deploy` to ap-south-1 (Mumbai)
-- ⏳ Run both fetchers once and test the live API URL
+- ✅ AWS account, IAM user, budget alert
+- ✅ Store data.gov.in API key in SSM Parameter Store
+- ✅ `sam deploy` to ap-south-1 (Mumbai)
+- ✅ Run both fetchers once and test the live API URL
 
 ### Phase 5: Website
 - ✅ React + Vite app with map (Leaflet): ground + nearby stations
@@ -43,9 +43,10 @@ Helps a campus cricket captain pick **when and where** to practise during winter
 - ⏳ Host on AWS Amplify
 
 ### Phase 6: Proof and submission
-- ⏳ 2-week hide-a-station backtest on collected data; tune distance/age scales and the ± range
+- ✅ Hide-a-station backtest: first run on 18 Dec data ([report](docs/backtest/report.md))
+- ⏳ Longer backtest on the data AWS collects; tune distance/age scales and the ± range
 - ✅ Architecture diagram
-- ⏳ Writeup
+- 🔄 Writeup ([draft](docs/WRITEUP.md))
 - ⏳ Demo video under 3 minutes (showing AWS) on YouTube
 
 ## Architecture
@@ -111,7 +112,8 @@ After that, stations refresh every 15 minutes and forecasts every hour on their 
 ### Early finding (17 Dec 2026, Delhi, 59 stations)
 CPCB station AQI is a **24-hour average**, while the model is hourly with a strong day/night cycle (about 370 at night, about 130 in the afternoon). Compared fairly (model 24-h average vs station), the model's level is close to right in Delhi today (real/model ≈ 0.92). It still can't tell neighbourhoods apart: most stations fall in the same few grid cells. So live stations supply the detail across the city, and the bias-corrected model supplies the hour-by-hour shape.
 
-First hide-a-station check on one snapshot (57 stations, distance only): trust-weighted error 53 AQI (median 44) vs nearest station 73.5 (median 59), **28% more accurate**. The real ±range held the hidden value 51/57 times (89%; target 80%, so the range is slightly too cautious). The full 2-week backtest will tune D, T and the range.
+### Accuracy so far (early result)
+We hid each station and predicted it from the others: 230 predictions at 59 Delhi stations, 4 hours on 18 Dec 2026. Average error was 56.4 AQI points, against 72.9 for the nearest station: **23% less error** (plausible 9% to 34%). A plain average of nearby stations did about as well (55.5). The ± range held the real value 84% of the time (target 80%). Four hours is too short to be final. Details: [docs/backtest/report.md](docs/backtest/report.md).
 
 ## AI tools used
 - Claude Code (Anthropic): helped with code, tests and planning. Listed here as the rules require.

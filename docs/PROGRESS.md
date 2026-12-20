@@ -17,7 +17,7 @@ Smog-aware practice planner: for a campus cricket ground, it tells the captain *
 | 6 | Tests | 34 unit tests, all passing | — |
 | 7 | AWS template | `backend/template.yaml` (SAM): 3 Lambdas, 3 DynamoDB tables, S3, schedules, HTTP API | — |
 
-**Early result (Delhi, 17 Dec):** the AQI estimate was **28% more accurate** than just using the nearest station. Checked by hiding one station at a time and predicting it from the others. The ± range contained the real value **89%** of the time.
+**Early result (Delhi, 18 Dec, 4 hours of data):** 23% less error than the nearest station, and level with a plain average. The ± range held the real value **84%** of the time. See `docs/backtest/report.md`.
 
 ## In progress
 - **AWS deploy** (Mumbai region, ap-south-1): AWS CLI and SAM CLI are installed. Next: AWS account setup, store the data.gov.in key in AWS, then `sam deploy`.
