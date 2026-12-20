@@ -5,7 +5,7 @@ Target: **2 min 40 s** (limit 3 min). Fill in every `[bracket]` on recording day
 | Time | On screen | Say |
 |---|---|---|
 | 0:00 | Website on a phone, top of the page | It's December in Delhi, and our team wants to practise. The question is simple: when can we play without breathing in the worst of the smog? |
-| 0:12 | Map, close on the ground and its stations | You could check the nearest station. But look at this ground. One station nearby says `[184]`. Another, a few kilometres further, says `[280]`. Which one do you trust? |
+| 0:12 | Map, close on the ground and its stations | You could check the nearest station. But look at this ground. The two closest stations, both about three kilometres away, say `[345]` and `[184]`. Which one do you trust? |
 | 0:27 | Scroll to the coloured verdict | Clear Air Window gives the captain one answer. `[Practise today, 2 to 4 pm.]` The expected AQI is `[58]`, likely between `[29 and 87]`. |
 | 0:42 | Point at "This hour" and "Official AQI" | The official AQI says `[281]`, but that's an average of the past 24 hours, including last night. So we show this hour separately. |
 | 0:54 | 24-hour chart, click two or three hours | Here are the next 24 hours. Each bar is the likely range, not just one number. Green is go, amber is light practice, red is skip. When we're not sure, we say so. |

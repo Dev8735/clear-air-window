@@ -14,7 +14,7 @@ Delhi's winter air changes a lot within a day. In our forecast for 18 December, 
 
 The obvious step is to check the nearest station, but that number can mislead:
 
-- **Stations disagree.** On 18 December, two of the three stations closest to our Dwarka ground read 184 and 280.
+- **Stations disagree.** On 18 December, the two stations closest to our Dwarka ground, both about 3 km away, read 345 and 184.
 - **Readings can be old.** A station can go quiet for hours and still show its last value.
 - **The official AQI is a 24-hour average.** It includes last night's smog, so it can't tell you about this afternoon.
 
