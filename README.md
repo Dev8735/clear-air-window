@@ -46,7 +46,7 @@ Helps a campus cricket captain pick **when and where** to practise during winter
 - ✅ Hide-a-station backtest: first run on 18 Dec data ([report](docs/backtest/report.md))
 - ⏳ Longer backtest on the data AWS collects; tune distance/age scales and the ± range
 - ✅ Architecture diagram
-- 🔄 Writeup ([draft](docs/WRITEUP.md))
+- ✅ Writeup ([read it](docs/WRITEUP.md))
 - ⏳ Demo video under 3 minutes (showing AWS) on YouTube
 
 ## Architecture
