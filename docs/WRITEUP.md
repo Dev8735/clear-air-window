@@ -6,7 +6,7 @@
 
 **Summary:** Clear Air Window helps a campus cricket captain in Delhi pick the cleanest two hours to practise during winter smog. It weighs nearby air-quality stations by distance and by the age of their readings, corrects a 24-hour forecast with that live data, and gives a clear answer: Go, Light practice or Skip. Every number comes with a likely range, and when two grounds are too close to call, it says so.
 
-**Links:** Website https://main.d7fji0spj8g1d.amplifyapp.com · Code https://github.com/Dev8735/clear-air-window · Video `[YouTube URL]`
+**Links:** Website https://main.d7fji0spj8g1d.amplifyapp.com · Code https://github.com/Dev8735/clear-air-window · Video https://youtu.be/74epDnt2ciM
 
 ## The problem
 

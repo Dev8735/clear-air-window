@@ -47,7 +47,7 @@ Helps a campus cricket captain pick **when and where** to practise during winter
 - ⏳ Longer backtest on the data AWS collects; tune distance/age scales and the ± range
 - ✅ Architecture diagram
 - ✅ Writeup ([read it](docs/WRITEUP.md))
-- ⏳ Demo video under 3 minutes (showing AWS) on YouTube
+- ✅ Demo video under 3 minutes, showing AWS ([watch it](https://youtu.be/74epDnt2ciM))
 
 ## Architecture
 ![Outside data flows from CPCB and Open-Meteo through scheduled Lambdas into DynamoDB and S3. The captain's phone loads the site from Amplify and calls API Gateway, which runs the recommend Lambda.](docs/architecture.svg)
